@@ -1,0 +1,341 @@
+🚀 MASTER PROMPT — Futuristic Amazon Affiliate Website
+🎯 Project Overview
+
+Build a modern, futuristic, high-converting affiliate marketing website powered by:
+
+Frontend: HTML5, CSS3, Vanilla JavaScript (no heavy frameworks)
+
+Database: Supabase (PostgreSQL)
+
+Backend interaction: Supabase JS SDK
+
+Purpose: Display affiliate products dynamically from Supabase
+
+Monetization: Amazon Associates affiliate links
+
+The design should feel like:
+
+Dark mode futuristic UI
+
+Neon glow accents
+
+Glassmorphism effects
+
+Smooth animations
+
+Cyber-tech aesthetic
+
+Fast and optimized for SEO
+
+🧠 Core Features Required
+1️⃣ Homepage
+
+Hero section with:
+
+Big futuristic headline
+
+Subheadline
+
+CTA button ("Explore Products")
+
+Animated background (particles, gradient flow, subtle glow)
+
+Featured products section (pulled dynamically from Supabase)
+
+Category filter section
+
+Smooth scrolling
+
+Responsive (mobile-first)
+
+2️⃣ Product Grid Page
+
+Display products dynamically from Supabase database.
+
+Each product card must include:
+
+Product image
+
+Product title
+
+Short description
+
+Price
+
+Rating (stars)
+
+"View Deal" button
+
+Affiliate link (Amazon link opens in new tab)
+
+Cards should include:
+
+Glassmorphism effect
+
+Neon hover glow
+
+Smooth transition animations
+
+Hover scale effect
+
+3️⃣ Product Details Page (Dynamic)
+
+When user clicks product:
+
+Larger product image
+
+Full description
+
+Price
+
+Features list
+
+Rating
+
+Call-to-action button:
+→ "Buy on Amazon"
+→ Opens affiliate link in new tab
+
+4️⃣ Search & Filtering
+
+Add:
+
+Live search bar
+
+Filter by category
+
+Filter by price range
+
+Sort by:
+
+Price low → high
+
+Price high → low
+
+Rating
+
+Newest
+
+All powered via Supabase queries.
+
+🗄️ Supabase Database Structure
+
+Create table: products
+
+Columns:
+
+id (uuid, primary key)
+title (text)
+description (text)
+short_description (text)
+price (numeric)
+image_url (text)
+affiliate_url (text)
+rating (numeric)
+category (text)
+created_at (timestamp)
+featured (boolean)
+
+🔌 Supabase Integration (Frontend)
+
+Requirements:
+
+Use Supabase JS CDN
+
+Initialize with project URL + anon public key
+
+Fetch products dynamically
+
+Use async/await
+
+Handle loading state
+
+Handle errors gracefully
+
+🎨 Design Requirements (Very Important)
+Theme
+
+Background: Deep dark navy (#0A0F1F)
+
+Neon accent: Cyan / Electric Blue
+
+Gradient overlays
+
+Soft glow borders
+
+Blur glass cards
+
+Typography
+
+Futuristic Google Font (like Orbitron or Exo)
+
+Bold headings
+
+Clean readable body text
+
+UI Elements
+
+Rounded 12px cards
+
+Hover glow animation
+
+Smooth fade-in animations
+
+Subtle parallax hero section
+
+Neon gradient buttons
+
+Animated border effects
+
+⚡ Animations
+
+Add:
+
+Scroll reveal animation
+
+Card hover elevation
+
+Button ripple effect
+
+Smooth page transitions
+
+Loading skeletons
+
+Use:
+
+CSS animations
+
+Intersection Observer API
+
+Minimal JS animation logic
+
+📱 Responsiveness
+
+Fully responsive layout
+
+Mobile grid: 1 column
+
+Tablet: 2 columns
+
+Desktop: 3–4 columns
+
+Sticky mobile bottom CTA bar
+
+🔎 SEO Optimization
+
+Semantic HTML5 structure
+
+Meta tags
+
+Open Graph tags
+
+Proper headings (H1, H2, H3)
+
+Structured data (JSON-LD for products)
+
+🧩 Folder Structure
+/index.html
+/product.html
+/css/style.css
+/js/app.js
+/js/supabase.js
+/assets/
+
+🧪 Extra Features
+
+Dark/light mode toggle
+
+Newsletter signup section
+
+Admin dashboard (future expansion)
+
+Pagination or infinite scroll
+
+Wishlist feature (localStorage)
+
+🔐 Performance Requirements
+
+Lazy load images
+
+Compress images
+
+Minified CSS/JS
+
+Lighthouse score 90+
+
+Fast loading time under 2 seconds
+
+💰 Affiliate Logic
+
+Every product card:
+
+<a href="AFFILIATE_LINK" target="_blank" rel="noopener noreferrer sponsored">
+   View on Amazon
+</a>
+
+
+Must include:
+
+rel="sponsored"
+
+target="_blank"
+
+🧭 UX Goal
+
+The website should:
+
+Feel premium
+
+Build trust
+
+Look like a tech startup product showcase
+
+Be optimized for conversion
+
+Encourage clicks to affiliate links
+
+🎯 Target Niche Placeholder
+
+Design should be flexible so products can be:
+
+Tech gadgets
+
+Home products
+
+Fitness equipment
+
+Gaming gear
+
+Smart home devices
+
+💡 Conversion Optimization
+
+Include:
+
+“Best Deal” badge
+
+“Trending” badge
+
+Countdown timer (optional)
+
+Social proof text
+
+Sticky CTA on mobile
+
+If possible, provide:
+
+Clean, modular, commented code
+
+Easy configuration file for Supabase keys
+
+Sample dummy product entries
+
+🔥 Bonus: Branding Direction
+
+Brand style example:
+
+Name placeholder: “NeonDeals”
+
+Tagline: “Future Tech. Best Prices.”
+
+Logo: Minimal glowing symbol + text

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product Details - NeonDeals">
+    
+    <!-- Open Graph Meta Tags (will be updated dynamically) -->
+    <meta property="og:title" content="Product Details - NeonDeals">
+    <meta property="og:description" content="Check out this amazing deal on NeonDeals">
+    <meta property="og:type" content="product">
+    
+    <title>Product Details - NeonDeals</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+    
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <div class="logo-icon">⚡</div>
+                    <span class="logo-text">NeonDeals</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#products" class="nav-link">Products</a>
+                    <a href="index.html#categories" class="nav-link">Categories</a>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <span class="separator">›</span>
+            <a href="index.html#products">Products</a>
+            <span class="separator">›</span>
+            <span id="breadcrumbProduct">Product Details</span>
+        </div>
+    </div>
+
+    <!-- Product Details Section -->
+    <section class="product-details-section">
+        <div class="container">
+            <!-- Loading State -->
+            <div id="productLoading" class="loading-skeleton">
+                <div class="skeleton-product-detail"></div>
+            </div>
+
+            <!-- Product Content (Hidden initially) -->
+            <div id="productContent" class="product-detail-container" style="display: none;">
+                <!-- Back Button -->
+                <a href="index.html#products" class="back-button">
+                    ← Back to Products
+                </a>
+
+                <div class="product-detail-grid">
+                    <!-- Product Image -->
+                    <div class="product-image-section">
+                        <div class="badge-container" id="badgeContainer">
+                            <!-- Badges will be inserted here -->
+                        </div>
+                        <div class="product-image-wrapper">
+                            <img 
+                                id="productImage" 
+                                src="" 
+                                alt="Product Image"
+                                class="product-detail-image"
+                                loading="lazy"
+                            >
+                            <div class="image-glow"></div>
+                        </div>
+                        
+                        <!-- Wishlist Button -->
+                        <button class="wishlist-btn" id="wishlistBtn" aria-label="Add to wishlist">
+                            <span class="wishlist-icon">♡</span>
+                            <span class="wishlist-text">Save to Wishlist</span>
+                        </button>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="product-info-section">
+                        <div class="product-category" id="productCategory">Category</div>
+                        
+                        <h1 class="product-detail-title" id="productTitle">Product Title</h1>
+                        
+                        <div class="product-rating-section">
+                            <div class="rating-stars" id="productRating">
+                                ★★★★★
+                            </div>
+                            <span class="rating-value" id="ratingValue">5.0</span>
+                        </div>
+
+                        <div class="product-price-section">
+                            <div class="price-label">Price on Amazon</div>
+                            <div class="product-price" id="productPrice">₹0.00</div>
+                            <div class="price-note">*Price may vary on Amazon</div>
+                        </div>
+
+                        <div class="product-description" id="productDescription">
+                            Product description will appear here...
+                        </div>
+
+                        <!-- Features List -->
+                        <div class="product-features" id="productFeatures">
+                            <h3>Key Features</h3>
+                            <ul id="featuresList">
+                                <!-- Features will be added dynamically -->
+                            </ul>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="product-cta-section">
+                            <a 
+                                href="#" 
+                                id="buyNowBtn"
+                                target="_blank"
+                                rel="noopener noreferrer sponsored"
+                                class="btn btn-primary btn-large"
+                            >
+                                <span>🛒 Buy on Amazon</span>
+                                <div class="btn-glow"></div>
+                            </a>
+                            
+                            <button class="btn btn-secondary" id="shareBtn">
+                                <span>📤 Share Product</span>
+                            </button>
+                        </div>
+
+                        <!-- Social Proof -->
+                        <div class="social-proof">
+                            <div class="proof-item">
+                                <span class="proof-icon">✓</span>
+                                <span>Verified Product</span>
+                            </div>
+                            <div class="proof-item">
+                                <span class="proof-icon">🚚</span>
+                                <span>Fast Shipping Available</span>
+                            </div>
+                            <div class="proof-item">
+                                <span class="proof-icon">🔒</span>
+                                <span>Secure Amazon Checkout</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Info Tabs -->
+                <div class="product-tabs">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="description">Full Description</button>
+                        <button class="tab-btn" data-tab="specs">Specifications</button>
+                        <button class="tab-btn" data-tab="reviews">Why We Recommend</button>
+                    </div>
+                    
+                    <div class="tabs-content">
+                        <div class="tab-panel active" id="tab-description">
+                            <div id="fullDescription">
+                                <!-- Full description content -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-panel" id="tab-specs">
+                            <div id="specificationsContent">
+                                <p>View detailed specifications on the Amazon product page.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-panel" id="tab-reviews">
+                            <div id="recommendationContent">
+                                <p>This product has been carefully selected based on customer reviews, ratings, and value for money. Click "Buy on Amazon" to read verified customer reviews.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div id="productError" class="error-message" style="display: none;">
+                <div class="error-icon">⚠️</div>
+                <h2>Product Not Found</h2>
+                <p>Sorry, we couldn't find the product you're looking for.</p>
+                <a href="index.html" class="btn btn-primary">
+                    <span>Back to Home</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products Section -->
+    <section class="related-products-section" id="relatedProductsSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-accent">You Might</span> Also Like
+            </h2>
+            
+            <div class="products-grid" id="relatedProductsGrid">
+                <!-- Related products loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">⚡</div>
+                        <span class="logo-text">NeonDeals</span>
+                    </div>
+                    <p class="footer-tagline">Future Tech. Best Prices.</p>
+                    <p class="footer-disclaimer">
+                        As an Amazon Associate, we earn from qualifying purchases.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#products">Products</a></li>
+                        <li><a href="index.html#categories">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="index.html#products" data-category="Tech Gadgets">Tech Gadgets</a></li>
+                        <li><a href="index.html#products" data-category="Smart Home">Smart Home</a></li>
+                        <li><a href="index.html#products" data-category="Gaming Gear">Gaming Gear</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Affiliate Disclosure</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 NeonDeals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="mobile-cta" id="mobileCTA">
+        <a href="#" id="mobileBuyBtn" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-primary btn-block">
+            <span>🛒 Buy on Amazon</span>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./js/supabase.js"></script>
+    <script src="./js/product.js"></script>
+</body>
+</html>

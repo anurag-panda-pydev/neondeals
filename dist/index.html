@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NeonDeals - Future Tech. Best Prices. Discover the latest tech gadgets and smart home devices at unbeatable prices.">
+    <meta name="keywords" content="tech gadgets, affiliate deals, best prices, smart home, gaming gear">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="NeonDeals - Future Tech. Best Prices.">
+    <meta property="og:description" content="Discover the latest tech gadgets and smart home devices at unbeatable prices.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./assets/og-image.jpg">
+    
+    <title>NeonDeals - Future Tech. Best Prices.</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+    
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "NeonDeals",
+        "description": "Future Tech. Best Prices.",
+        "url": "https://neondeals.vercel.app"
+    }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <div class="logo-icon">⚡</div>
+                    <span class="logo-text">NeonDeals</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#products" class="nav-link">Products</a>
+                    <a href="#categories" class="nav-link">Categories</a>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="particles" id="particles"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="glow-text">Future Tech</span>
+                    <br>
+                    At Your Fingertips
+                </h1>
+                <p class="hero-subtitle">
+                    Discover cutting-edge gadgets and smart devices at unbeatable prices.
+                    <br>
+                    <span class="highlight">Your gateway to the future of technology.</span>
+                </p>
+                <div class="hero-cta">
+                    <a href="#products" class="btn btn-primary">
+                        <span>Explore Products</span>
+                        <div class="btn-glow"></div>
+                    </a>
+                    <a href="#featured" class="btn btn-secondary">
+                        <span>Best Deals</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="productCount">500+</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.8★</div>
+                        <div class="stat-label">Avg Rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Updated</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Scroll to explore</p>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-accent">Explore</span> Categories
+            </h2>
+            
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories will be loaded dynamically -->
+                <div class="category-card" data-category="all">
+                    <div class="category-icon">🌟</div>
+                    <h3>All Products</h3>
+                    <p>Browse everything</p>
+                </div>
+                <div class="category-card" data-category="Tech Gadgets">
+                    <div class="category-icon">💻</div>
+                    <h3>Tech Gadgets</h3>
+                    <p>Latest devices</p>
+                </div>
+                <div class="category-card" data-category="Smart Home">
+                    <div class="category-icon">🏠</div>
+                    <h3>Smart Home</h3>
+                    <p>Intelligent living</p>
+                </div>
+                <div class="category-card" data-category="Gaming Gear">
+                    <div class="category-icon">🎮</div>
+                    <h3>Gaming Gear</h3>
+                    <p>Level up your game</p>
+                </div>
+                <div class="category-card" data-category="Fitness">
+                    <div class="category-icon">💪</div>
+                    <h3>Fitness</h3>
+                    <p>Stay healthy</p>
+                </div>
+                <div class="category-card" data-category="Audio">
+                    <div class="category-icon">🎧</div>
+                    <h3>Audio</h3>
+                    <p>Premium sound</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="featured" class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-accent">Featured</span> Deals
+                </h2>
+                <p class="section-subtitle">Handpicked products with the best value</p>
+            </div>
+            
+            <div class="featured-grid" id="featuredGrid">
+                <!-- Featured products loaded dynamically -->
+                <div class="loading-skeleton">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-accent">All</span> Products
+                </h2>
+            </div>
+            
+            <!-- Search & Filter Bar -->
+            <div class="filter-bar">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search products..."
+                        class="search-input"
+                    >
+                    <span class="search-icon">🔍</span>
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="sortSelect" class="filter-select">
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                    
+                    <div class="price-filter">
+                        <input 
+                            type="number" 
+                            id="minPrice" 
+                            placeholder="Min $"
+                            class="price-input"
+                        >
+                        <span>-</span>
+                        <input 
+                            type="number" 
+                            id="maxPrice" 
+                            placeholder="Max $"
+                            class="price-input"
+                        >
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded dynamically -->
+                <div class="loading-skeleton">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button id="loadMoreBtn" class="btn btn-primary">
+                    <span>Load More Products</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-card">
+                <div class="newsletter-content">
+                    <h2>Stay Updated</h2>
+                    <p>Get the latest deals and tech news delivered to your inbox</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input 
+                        type="email" 
+                        placeholder="Enter your email"
+                        class="newsletter-input"
+                        required
+                    >
+                    <button type="submit" class="btn btn-primary">
+                        <span>Subscribe</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">⚡</div>
+                        <span class="logo-text">NeonDeals</span>
+                    </div>
+                    <p class="footer-tagline">Future Tech. Best Prices.</p>
+                    <p class="footer-disclaimer">
+                        As an Amazon Associate, we earn from qualifying purchases.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#" data-category="Tech Gadgets">Tech Gadgets</a></li>
+                        <li><a href="#" data-category="Smart Home">Smart Home</a></li>
+                        <li><a href="#" data-category="Gaming Gear">Gaming Gear</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Affiliate Disclosure</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 NeonDeals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="mobile-cta" id="mobileCTA">
+        <a href="#products" class="btn btn-primary btn-block">
+            <span>🔥 View All Deals</span>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./js/supabase.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>
